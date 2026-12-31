@@ -1,9 +1,9 @@
 {
   "name": "ometv-country-guard",
-  "version": "0.1.6",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Local-first country filtering and manual match controls for OmeTV.",
+  "description": "Country filtering and local platform preferences.",
   "scripts": {
     "dev": "wxt -b firefox --mv3",
     "dev:firefox": "wxt -b firefox --mv3",

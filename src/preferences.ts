@@ -1,33 +1,9 @@
 import { browser } from 'wxt/browser';
 import type { Preferences } from './types';
-import { isCountryCode } from './countries';
+import { sanitizePreferences } from './settings';
+export { DEFAULT_PREFERENCES, sanitizePreferences } from './settings';
 
 export const PREFS_KEY = 'ometvGuardPreferences';
-
-export const DEFAULT_PREFERENCES: Preferences = {
-  countryEnabled: false,
-  targetCountries: ['BR'],
-  debug: false,
-  reducePromotions: false,
-};
-
-export function sanitizePreferences(input: unknown): Preferences {
-  const x = input && typeof input === 'object'
-    ? input as Partial<Preferences>
-    : {};
-  const countries = Array.isArray(x.targetCountries)
-    ? x.targetCountries.filter((v): v is string =>
-        typeof v === 'string' && isCountryCode(v.toUpperCase()))
-      .map(v => v.toUpperCase())
-    : DEFAULT_PREFERENCES.targetCountries;
-
-  return {
-    countryEnabled: x.countryEnabled === true,
-    targetCountries: [...new Set(countries)],
-    debug: x.debug === true,
-    reducePromotions: x.reducePromotions === true,
-  };
-}
 
 export async function readPreferences(): Promise<Preferences> {
   const result = await browser.storage.local.get(PREFS_KEY);

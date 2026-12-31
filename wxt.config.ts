@@ -3,9 +3,9 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   manifest: ({ browser }) => ({
-    name: 'OmeTV Country Guard',
+    name: 'Country Guard',
     description: 'Local-first country matching and manual video-chat controls.',
-    permissions: ['storage'],
+    permissions: ['storage', 'activeTab'],
     host_permissions: ['https://ome.tv/*', 'https://www.ome.tv/*'],
     ...(browser === 'firefox' ? {
       browser_specific_settings: {
