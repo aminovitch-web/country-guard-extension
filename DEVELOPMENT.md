@@ -1,6 +1,6 @@
 # Development and architecture
 
-This guide describes the existing 0.1.6 implementation and the boundaries to preserve when extending it. Start with [README.md](README.md) for installation and user-facing behavior. [ARCHITECTURE.md](ARCHITECTURE.md) contains the original source map and additional review notes.
+For the 0.2.0 platform selector, local lists and storage changes, start with [ARCHITECTURE.md](ARCHITECTURE.md). This guide describes the original 0.1.6 match engine and the boundaries to preserve when extending it. Start with [README.md](README.md) for installation and user-facing behavior. [ARCHITECTURE.md](ARCHITECTURE.md) contains the original source map and additional review notes.
 
 ## Runtime architecture
 
@@ -135,7 +135,7 @@ Use the commands in [README.md](README.md) from the repository root. `npm ci` us
 
 Single-browser build commands write to `.output/` only. After changing code, run the full build before testing installation copies under `prebuilt/`. Generated files, dependency directories, and logs remain ignored by Git; edit the source rather than bundled output.
 
-The existing unit suite contains 15 tests: five country utility tests and ten adapter tests. It uses Node's test runner, direct TypeScript imports, and linkedom HTML fixtures. These tests cover parsing and control selection, not all popup interactions or real browser media behavior.
+The original subset contains 15 tests: five country utility tests and ten adapter tests. It uses Node's test runner, direct TypeScript imports, and linkedom HTML fixtures. These tests cover parsing and control selection, not all popup interactions or real browser media behavior.
 
 The optional `scripts/verify-skip.cjs` test requires Playwright Core to be resolvable separately and `CHROMIUM_PATH` to identify a Chromium executable. Playwright Core is not a declared project dependency. After building, run:
 

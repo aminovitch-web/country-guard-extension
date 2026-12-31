@@ -4,9 +4,18 @@
 
 Country Guard is a Manifest V3 extension for Chrome and Firefox. Choose the countries you want to connect with in a compact settings popup. When the supported site announces a partner country outside that selection, the extension requests the site's Next action automatically.
 
-The current source version is **0.1.6**. This is a source distribution: build the installable extension locally using the instructions below. The extension supports the specific website configured in [wxt.config.ts](wxt.config.ts); it is not a universal filter for every video-chat service.
+## Version 0.2.0
 
-## Features
+Open the toolbar popup on the desired tab. **Platform** selects the settings to view. The popup checks the tab URL on opening using temporary activeTab access. Changing the selection never navigates the tab.
+
+- **Original platform** supports all match actions described below. Its hosts are listed in [wxt.config.ts](wxt.config.ts).
+- **Chatroulette** supports local planning only. On the /app page, the popup recognizes the tab. Search, select and clear countries or languages, choose a local gender preference and enable debug mode to inspect saved counts. All three automatic filters are disabled. The extension has no partner data, sends no commands and does not apply selections to the site. Session status remains unknown. See [feasibility](FEASIBILITY.md).
+
+## Install a packaged build
+
+Extract the Chrome or Firefox 0.2.0 ZIP into a permanent folder. Follow the browser steps below using the extracted folder for Chrome or its manifest.json for Firefox. To build locally, extract the source ZIP and run the build commands from the folder containing package.json.
+
+## Original platform features
 
 - **Country filtering with auto-skip.** Keep connections from selected countries and request Next for confirmed connections outside the selection.
 - **Searchable country selection.** Choose multiple countries from 249 ISO country and territory codes, search by English name or code, and remove selections with a click.
@@ -18,7 +27,7 @@ The current source version is **0.1.6**. This is a source distribution: build th
 - **Optional cosmetic cleanup.** Hide explicitly marked, non-interactive promotional containers. This is a narrow cosmetic feature rather than a network request blocker.
 - **Optional debug output.** Inspect decision messages and country-detection details when troubleshooting.
 
-## How filtering works
+## How filtering works on the original platform
 
 1. The content script watches the supported page for a system connection notice and the Next control.
 2. It extracts the partner's country code from the latest notice and checks any recognized flag for conflicting evidence.
@@ -39,14 +48,7 @@ Country settings on the website itself remain independent of the extension's sel
 
 ### Build
 
-Clone the repository and enter its root directory:
-
-```sh
-git clone https://github.com/aminovitch-web/country-guard-extension.git
-cd country-guard-extension
-```
-
-Install the locked dependencies, run the checks, and build both browser targets:
+Use the 0.2.0 source archive. Install the locked dependencies, run the checks, and build both browser targets:
 
 ```sh
 npm ci
@@ -75,7 +77,7 @@ npm run verify:prebuilt
 
 This temporary installation is intended for local use and testing and must be loaded again after restarting Firefox. The repository does not include a signed store package.
 
-## Use the extension
+## Use the original platform filter
 
 1. Open the supported website in the active tab and start a chat using the site's controls.
 2. Open the extension popup. Initially, **Brazil is selected and Country filter is off**.
@@ -135,6 +137,6 @@ A successful click request does not prove that the remote session ended. Tests u
 
 ## Documentation and contributions
 
-Read [DEVELOPMENT.md](DEVELOPMENT.md) for architecture, the country-filter decision process, timing rules, testing, and guidance for adding features. The existing [architecture and file guide](ARCHITECTURE.md), [French installation notes](INSTALL.fr.md), and [changelog](CHANGELOG.md) provide additional project context.
+See the [test report](TEST-REPORT.md) for coverage and limitations. Read [DEVELOPMENT.md](DEVELOPMENT.md) for architecture, the country-filter decision process, timing rules, testing, and guidance for adding features. The existing [architecture and file guide](ARCHITECTURE.md), [French installation notes](INSTALL.fr.md), and [changelog](CHANGELOG.md) provide additional project context.
 
 For a contribution, describe the behavior being changed, add focused fixtures where appropriate, and run the test, type-check, build, and package-verification commands before opening a pull request. Avoid including private chat content or recordings in bug reports.

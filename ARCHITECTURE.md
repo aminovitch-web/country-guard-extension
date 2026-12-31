@@ -1,8 +1,26 @@
-# Architecture and code review guide
+# Architecture 0.2.0
 
-## Complete source tree
+## Platform boundary
 
-Each link opens the file in GitHub. Folder indentation shows the actual layout.
+The popup uses src/platforms.ts to classify the active tab once when opened. Only HTTPS on the original hosts and chatroulette.com/app (including child paths) is recognized. Unsupported or restricted URLs provide no session access. Selecting another platform changes the settings view only. OmePanel gates tab messages on an original-host match. ChatPanel never messages any page. The original content script continues independently.
+
+The only page adapter remains src/ome-adapter.ts. Chatroulette has a capability table and a local settings panel, with no authorized page adapter. An active tab means URL recognition only. Waiting means the selected page is absent. Unknown means the session cannot be observed. Unavailable describes missing authorized data, Unsupported describes the absent declared-gender source, Disabled describes an off switch and Error reports a failed operation.
+
+## Compatible storage
+
+The logical v2 configuration has two independent storage keys. Existing ometvGuardPreferences remains readable and writable with the original 0.1.6 schema. Migration is lazy and requires no destructive rewrite. Missing values use the prior defaults. src/settings.ts holds pure validation and src/preferences.ts retains the existing browser API. Unrecognized experimental fields have no effect and are dropped on the next original-platform save.
+
+countryGuard.chatroulette.v2 stores version 2, targetCountries, targetLanguages, targetGender and debug. The three activation flags always normalize to false. Empty lists stay empty. src/languages.ts supplies the local ISO 639-1 catalogue. entrypoints/popup/ChatPanel.tsx writes only its own key and reports storage errors. Switching panels leaves the other key intact.
+
+## Verification and extensions
+
+tests/platforms.test.mjs covers detection, compatibility and validation. scripts/verify-popup.cjs checks the compiled popup with a mocked tab and local storage. See TEST-REPORT.md and FEASIBILITY.md. Before adding a Chatroulette adapter, establish explicit authorization and a documented partner signal. Keep search settings separate from session evidence.
+
+The following file map and match trace detail the original platform.
+
+## Original platform files
+
+Paths are relative to the source root.
 
 - **Repository root**
   - [README.md](README.md) explains scope, building and installation.
@@ -12,7 +30,7 @@ Each link opens the file in GitHub. Folder indentation shows the actual layout.
   - [.gitignore](.gitignore) excludes dependencies, generated files, build copies and logs.
   - [package.json](package.json) defines the version, dependencies and npm commands.
   - [package-lock.json](package-lock.json) pins the dependency tree for npm ci. Skip this file when studying match logic.
-  - [wxt.config.ts](wxt.config.ts) enables React, declares storage and both OmeTV hosts, and sets Firefox-specific metadata including minimum version 121.
+  - [wxt.config.ts](wxt.config.ts) enables React, declares storage, activeTab and both OmeTV hosts, and sets Firefox-specific metadata including minimum version 121.
   - [tsconfig.json](tsconfig.json) extends WXT's generated settings with strict types, checked indexing and React JSX.
   - [tailwind.config.ts](tailwind.config.ts) defines source paths and the ink, accent and mist colors.
   - [postcss.config.cjs](postcss.config.cjs) runs Tailwind and Autoprefixer on styles.
